@@ -1,6 +1,10 @@
 ﻿using ApiClient.Cache;
 using ApiClient.Massive;
 using ApiClient.Services;
+#if DEBUG
+#else
+using Ichyd.Extensions.Configuration.Docker;
+#endif
 using Ichyd.Marksapi.Cli.Extensions;
 using Ichyd.Marksapi.Cli.Services;
 using Microsoft.Extensions.Configuration;
@@ -140,6 +144,7 @@ namespace Ichyd.Marksapi.Cli
         }
 
         private static IRequestCache InitRequestCache(IConfiguration configuration)
+
         {
             var requestCache = new RequestCache(configuration);
 

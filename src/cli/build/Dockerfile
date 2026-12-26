@@ -30,7 +30,7 @@ RUN --mount=type=secret,id=GITHUB_USER,target=/run/secrets/GITHUB_USER \
         --password "$(cat /run/secrets/GITHUB_PAT)" \
         --store-password-in-clear-text \
         --name github "https://nuget.pkg.github.com/ichyd/index.json"
-RUN dotnet restore
+RUN dotnet restore marksapi.csproj --no-cache -v normal
 
 # Publish the application
 # -p IncludeSourceRevision=true approach to commit tagging likely
