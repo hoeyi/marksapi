@@ -5,3 +5,4 @@ services:
     volumes:
       - ../..:/workspaces:cached
     command: sleep infinity
+    env_file: ~/.docker-env/devcontainer.env
