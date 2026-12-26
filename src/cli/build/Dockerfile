@@ -35,13 +35,10 @@ RUN dotnet restore
 # Publish the application
 # -p IncludeSourceRevision=true approach to commit tagging likely
 # does not work because git directory is in parent.
-ARG GIT_COMMIT
-RUN dotnet publish -c Release -o /app/publish -p GIT_COMMIT=$GIT_COMMIT
+RUN dotnet publish -c Release -o /app/publish
 
 # Stage 2: Final Runtime Image
 FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
-
-LABEL git_commit="$GIT_COMMIT"
 
 WORKDIR /app
 ENV PATH="$PATH:/app"
