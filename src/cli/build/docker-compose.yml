@@ -6,19 +6,22 @@ services:
       context: ../../.
       dockerfile: ./cli/build/Dockerfile
       secrets:
+        - NuGetPackageSourceCredentials_github
         - GITHUB_USER
         - GITHUB_PAT
     image: ghcr.io/hoeyi/marksapi:latest
     user: ${CUID-0}:${CGID-0}
     volumes:
-    - ${HOME}/marksapi:/app/data
+    - ${HOME}/appdata/marksapi:/app/data
     secrets:
         - MASSIVE_API_KEY
 
 secrets:
   MASSIVE_API_KEY:
-    file: ${HOME}/.docker-secrets/massive_api_key.txt   
+    file: ${HOME}/.docker-secrets/massive_api_key.txt
+  NuGetPackageSourceCredentials_github:
+    environment: NuGetPackageSourceCredentials_github
   GITHUB_USER:
     environment: GITHUB_USER
   GITHUB_PAT:
-    environment: GITHUB_PAT      
+    environment: GITHUB_PAT

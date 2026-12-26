@@ -8,29 +8,23 @@ COPY ./cli/*.csproj ./cli/
 
 # Copy all project files (handles nested .csproj files)
 COPY ./cli ./cli
+COPY ./nuget.config ./cli
 COPY ./lib ./lib
 
 # Set working directory to the project root for publishing
 WORKDIR /src/cli
 
-# Restore dependencies
-# Use secrets to configure nuget/registry authentication
-RUN --mount=type=secret,id=GITHUB_USER,target=/run/secrets/GITHUB_USER \
-    --mount=type=secret,id=GITHUB_PAT,target=/run/secrets/GITHUB_PAT \
-    ls -l /run/secrets
-RUN --mount=type=secret,id=GITHUB_USER,target=/run/secrets/GITHUB_USER \
-    cat /run/secrets/GITHUB_USER
-RUN --mount=type=secret,id=GITHUB_PAT,target=/run/secrets/GITHUB_PAT \
-    cat /run/secrets/GITHUB_PAT
+# Uncomment to verify secret mounting if troubleshooting an image.
+# RUN --mount=type=secret,id=NuGetPackageSourceCredentials_github,target=/run/secrets/NuGetPackageSourceCredentials_github \
+#     cat /run/secrets/NuGetPackageSourceCredentials_github
 
-RUN --mount=type=secret,id=GITHUB_USER,target=/run/secrets/GITHUB_USER \
-    --mount=type=secret,id=GITHUB_PAT,target=/run/secrets/GITHUB_PAT \
-    dotnet nuget add source \
-        --username "$(cat /run/secrets/GITHUB_USER)" \
-        --password "$(cat /run/secrets/GITHUB_PAT)" \
-        --store-password-in-clear-text \
-        --name github "https://nuget.pkg.github.com/ichyd/index.json"
-RUN dotnet restore marksapi.csproj --no-cache -v normal
+# Restore dependencies. Requires NuGetPackageSourceCredentials_github be defined as 
+# environment variable for the build process.
+# See https://learn.microsoft.com/en-us/nuget/consume-packages/consuming-packages-authenticated-feeds#credentials-in-environment-variables.
+RUN --mount=type=secret,id=NuGetPackageSourceCredentials_github,\
+    env=NuGetPackageSourceCredentials_github,required=true \
+    # Restore the project name the project and nuget.config file explicitly.
+    dotnet restore marksapi.csproj --no-cache -v normal --configfile ./nuget.config
 
 # Publish the application
 # -p IncludeSourceRevision=true approach to commit tagging likely
