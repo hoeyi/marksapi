@@ -21,8 +21,7 @@ WORKDIR /src/cli
 # Restore dependencies. Requires NuGetPackageSourceCredentials_github be defined as 
 # environment variable for the build process.
 # See https://learn.microsoft.com/en-us/nuget/consume-packages/consuming-packages-authenticated-feeds#credentials-in-environment-variables.
-RUN --mount=type=secret,id=NuGetPackageSourceCredentials_github,\
-    env=NuGetPackageSourceCredentials_github,required=true \
+RUN --mount=type=secret,id=NuGetPackageSourceCredentials_github,env=NuGetPackageSourceCredentials_github,required=true \
     # Restore the project name the project and nuget.config file explicitly.
     dotnet restore marksapi.csproj --no-cache -v normal --configfile ./nuget.config
 
