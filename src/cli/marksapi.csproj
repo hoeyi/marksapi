@@ -66,7 +66,8 @@
     <ProjectReference Include="../lib/massive/ApiClient.massive.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="appsettings.json" CopyToOutputDirectory="Always" />
+    <None Include="appsettings.debug.json" CopyToOutputDirectory="Always" />
     <None Include="./README.md" CopyToOutputDirectory="IfDifferent" />
     <None Include="./LICENSE" CopyToOutputDirectory="IfDifferent" />
     <None Include="./NOTICE" CopyToOutputDirectory="IfDifferent" />
