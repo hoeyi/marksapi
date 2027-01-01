@@ -2,6 +2,7 @@ using ApiClient.Cache;
 using ApiClient.Cache.Entity;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
+using System.CommandLine;
 
 namespace ApiClient.Test.Cache
 {
@@ -75,7 +76,7 @@ namespace ApiClient.Test.Cache
         
             // Act
             // Assert
-            Assert.False(await cache.ContainsAsync(TestRequests.Create("a"), Ct));
+            Assert.False(await cache.ContainsAsync(TestRequests.Create("a").Id, Ct));
         }
 
         [Fact]
@@ -90,7 +91,7 @@ namespace ApiClient.Test.Cache
         
              // Assert
             Assert.Equal(expected: 1, actual: count);
-            Assert.True(await cache.ContainsAsync(request, Ct));
+            Assert.True(await cache.ContainsAsync(request.Id, Ct));
         }
 
         [Fact]
@@ -181,8 +182,8 @@ namespace ApiClient.Test.Cache
             await cache.FlushAsync(Ct);
         
             // Assert
-            Assert.False(await cache.ContainsAsync(TestRequests.Create("a"), Ct));
-            Assert.False(await cache.ContainsAsync(TestRequests.Create("b"), Ct));
+            Assert.False(await cache.ContainsAsync(TestRequests.Create("a").Id, Ct));
+            Assert.False(await cache.ContainsAsync(TestRequests.Create("b").Id, Ct));
             await AssertMissAsync(cache.GetAsync(TestRequests.Create("a"), Ct));
             await AssertMissAsync(cache.GetAsync(TestRequests.Create("b"), Ct));
         }
@@ -235,7 +236,7 @@ namespace ApiClient.Test.Cache
 
             Func<Task> act = operation switch
             {
-                "Contains" => () => cache.ContainsAsync(request, cancelled),
+                "Contains" => () => cache.ContainsAsync(request.Id, cancelled),
                 "Get" => () => cache.GetAsync(request.Id, cancelled),
                 "Set" => () => cache.SetAsync(request, cancelled),
                 "Flush" => () => cache.FlushAsync(cancelled),
@@ -259,7 +260,7 @@ namespace ApiClient.Test.Cache
 
             Func<Task> act = operation switch
             {
-                "Contains" => () => cache.ContainsAsync(null!, Ct),
+                "Contains" => () => cache.ContainsAsync(Guid.Empty, Ct),
                 "Get" => () => cache.GetAsync(null!, Ct),
                 "Set" => () => cache.SetAsync(null!, Ct),
                 _ => throw new ArgumentOutOfRangeException(nameof(operation)),
@@ -267,7 +268,7 @@ namespace ApiClient.Test.Cache
         
             //Act
             // Assert
-            await Assert.ThrowsAsync<ArgumentNullException>(act);
+            await Assert.ThrowsAnyAsync<ArgumentException>(act);
         }
     }
 
