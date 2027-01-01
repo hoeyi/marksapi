@@ -19,24 +19,20 @@ namespace ApiClient.Cache
         }
 
         /// <inheritdoc/>
-        public async Task<bool> ContainsAsync(StructuredRequest request, CancellationToken cancellationToken)
+        public async Task<bool> ContainsAsync(Guid guid, CancellationToken cancellationToken)
         {
-            ArgumentNullException.ThrowIfNull(request);
+            ArgumentOutOfRangeException.ThrowIfEqual(guid, Guid.Empty);
             
             var dbContext = await GetDbContextAsync();
 
             var matchedById = await dbContext
                                 .Set<StructuredRequest>()
-                                .FindAsync([request.Id], cancellationToken);
+                                .FindAsync([guid], cancellationToken);
 
             if(matchedById is not null)
                 return true;
-                                
-            var matchedResult = await dbContext
-                .Set<StructuredRequest>()
-                .AnyAsync(x => x.Command == request.Command, cancellationToken);
-
-            return matchedResult;
+            else
+                return false;
         }
 
         /// <inheritdoc/>

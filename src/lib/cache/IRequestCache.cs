@@ -14,7 +14,10 @@ namespace ApiClient.Cache
         /// <summary>
         /// Indicates whether a result is cached for the request.
         /// </summary>
-        Task<bool> ContainsAsync(StructuredRequest request, CancellationToken cancellationToken);
+        /// <param name="guid">The identifier for this request.</param>
+        /// <param name="cancellationToken">The cancellation token for this request.</param>
+        /// <returns><see cref="true"/> if the id matches a cached request, else <see cref="false"/>.</returns>
+        Task<bool> ContainsAsync(Guid guid, CancellationToken cancellationToken);
 
         /// <summary>
         /// Removes every entry held by this cache.
