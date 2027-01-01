@@ -5,3 +5,5 @@ services:
     volumes:
       - ../..:/workspaces:cached
     command: sleep infinity
+    env_file: 
+    - ${HOME}/.docker-env/nuget.env

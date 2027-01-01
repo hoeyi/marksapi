@@ -28,8 +28,12 @@
 						"ms-dotnettools.csharp"
 					],
 				"settings": {
-					"telemetry.enableTelemetry": false,
-					"dotnetAcquisitionExtension.enableTelemetry": false
+						"telemetry.enableTelemetry": false,
+						"dotnetAcquisitionExtension.enableTelemetry": false,
+						"settings": {
+							"remote.autoForwardPorts": false,
+							"remote.restoreForwardedPorts": false
+						}
 		            }
 				}
 			},
