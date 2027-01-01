@@ -107,7 +107,7 @@ public class CacheHandler
         // TODO: revise or separate an id-only method.
         var result = requestCache
                         .ContainsAsync(
-                            request: new(id: guid, command: string.Empty),
+                            guid: guid,
                             cancellationToken);
         await result;
 
