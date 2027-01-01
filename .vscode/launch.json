@@ -253,6 +253,28 @@
                 "--format", "json"],
             "stopAtEntry": false,
             "console": "internalConsole"
+        },
+        {
+            "name": "marksapi-cache-get",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/cli/bin/Debug/net10.0/marksapi.dll",
+            "args": [
+                "cache",
+                "--get", "faa0a345-cd31-4bda-b8fd-d65e56105a16"],
+            "stopAtEntry": false,
+            "console": "internalConsole"
+        },
+        {
+            "name": "marksapi-cache-contains",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/cli/bin/Debug/net10.0/marksapi.dll",
+            "args": [
+                "cache",
+                "--contains", "faa0a345-cd31-4bda-b8fd-d65e56105a16"],
+            "stopAtEntry": false,
+            "console": "internalConsole"
         }
     ]
 }
