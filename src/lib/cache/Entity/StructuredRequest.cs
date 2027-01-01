@@ -24,6 +24,10 @@ namespace ApiClient.Cache.Entity
             Parameters = [];
         }
 
+        public StructuredRequest(Guid id, string command) : this(id, command, DateTime.UtcNow)
+        {
+        }
+
         public Guid Id { get; set; }
 
         public string Command { get; set; }
